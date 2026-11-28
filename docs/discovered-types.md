@@ -29,3 +29,9 @@ REFramework の Object Explorer などで見つけたクラス・メソッドを
 | 自分のス名   | app.PlayerManager | フィールド / getMasterPlayer() | まだ | 確認したバージョン |
 | --- | --- | --- | --- | --- |
 | 自分のプレイヤー | app.PlayerManager | getMasterPlayer() | OK | |
+
+| プレイヤー一覧 | app.PlayerManager | PlayerList（フィールド） | まだ | |
+| 1人分の入れ物 | app.cPlayerManageControl | PlayerInfo（フィールド） | まだ | |
+| ハンターの体 | app.cPlayerManageInfo | GameObject（フィールド） | まだ | |
+| 位置の部品 | via.GameObject | Transform | まだ | |
+| 座標 | via.Transform | Position（プロパティ） | まだ | |
