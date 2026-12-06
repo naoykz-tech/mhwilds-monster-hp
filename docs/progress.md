@@ -7,6 +7,28 @@
 
 ---
 
+## 2026-12-06　大型モンスターのHPを取得できた 🎉
+
+**できたこと**
+- app.cEnemyManageInfo → `<Context>k__BackingField` → `_Chara` → get_HealthManager とたどり、モンスターの今のHP（get_Health）と最大HP（get_MaxHealth）を取得できた
+- 最大HPが1000より大きいものだけを表示して、大型モンスター（このときは7体）を見分けられた
+- ププロポルを攻撃して、No.190 の HP が減ることを確認できた
+
+**わかったこと**
+- `_Chara` はカード（app.cEnemyManageInfo）のすぐ中ではなく、`<Context>k__BackingField`（app.cEnemyContextHolder）の中にある
+- どこで止まっているかわからないときは、途中まで取れた数（Chara / HM）を数えて画面に出すと、原因の場所がわかる
+- 途中で空っぽ（nil）になるかもしれない箱は、`if ○○ ~= nil then` で確かめてから先に進む
+- 小型モンスターも MaxHP が 1 より大きいことがある。1000 を境にすると大型だけが残った
+- 色の指定（0xFF00FFFF など）は REFramework では順番が違い、水色のつもりが黄色で表示された
+- Object Explorer で手で探すと、モンスターが出たり消えたりして見失いやすい。道のりがわかったら Lua で調べるほうが確実
+
+**次にやること**
+1. HP を「残り○%」で表示する
+2. 番号ではなく、モンスターの名前を表示する
+3. 調査用の表示（Hello World、Player OK、座標、Enemy の数など）を整理する
+
+---
+
 ## 2026-11-28　座標の表示と、モンスターの数え上げができた 🎉
 
 **できたこと**
