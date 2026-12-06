@@ -29,10 +29,31 @@ re.on_frame(function()
     end
 
     local count = 0
+    local cc = 0
+    local hc = 0
+    local y = 170
     for i = 0, arr:get_size() - 1 do
-        if arr:get_element(i) ~= nil then
+        local info = arr:get_element(i)
+        if info ~= nil then
             count = count + 1
+            local holder = info:get_field("<Context>k__BackingField")
+            if holder ~= nil then
+                local ctx = holder:get_field("_Chara")
+                if ctx ~= nil then
+                    cc = cc + 1
+                    local hm = ctx:call("get_HealthManager")
+                    if hm ~= nil then
+                        hc = hc + 1
+                        local maxhp = hm:call("get_MaxHealth")
+                        if maxhp ~= nil and maxhp > 1000 then
+                            local hp = hm:call("get_Health")
+                            draw.text("No." .. i .. " HP: " .. hp .. " / " .. maxhp, 50, y, 0xFFFF8800)
+                            y = y + 20
+                        end
+                    end
+                end
+            end
         end
     end
-    draw.text("Enemy: " .. count, 50, 140, 0xFFFF8800)
+    draw.text("Enemy: " .. count .. " Chara: " .. cc .. " HM: " .. hc, 50, 140, 0xFFFF8800)
 end)
