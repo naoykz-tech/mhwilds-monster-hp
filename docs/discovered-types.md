@@ -42,3 +42,24 @@ REFramework の Object Explorer などで見つけたクラス・メソッドを
 | 体力の管理係 | app.cCharacterContext | get_HealthManager()（app.cHealthManager） | OK | |
 | 最大HP | app.cHealthManager | get_MaxHealth() | OK（大型は数千〜数万、小型は1前後） | |
 | 今のHP | app.cHealthManager | get_Health() | OK（攻撃すると減る） | |
+| モンスターの体 | app.cEnemyManageInfo | `<Character>k__BackingField`（app.EnemyBossCharacter） | OK | |
+| 体のGameObject | app.EnemyBossCharacter | get_GameObject() | OK | |
+| ゲーム内の名前 | via.GameObject | get_Name()（例：EM0155_00_0_30200129_190） | OK（前半の EM番号_00_0 が種類。EM0155＝ププロポル） | |
+
+---
+
+## モンスターの種類番号と名前の対応表
+
+- get_Name() で取れる名前の前半（`EM0155_00_0` の部分）が、モンスターの種類を表す。
+- 番号と名前の対応は、dtlnor さんの MonsterHunterWildsModding wiki の「Monster IDs」にある（https://github.com/dtlnor/MonsterHunterWildsModding/wiki/Monster-IDs ）。
+- 取得できた写しは 2026-10-22 時点のもの。そのあとに追加されたモンスターは載っていないかもしれない。
+- src/monster_hp.lua の `monster_names` に、大型モンスターだけを写してカタカナにしてある。表にない種類は番号のまま表示される。
+- 練習用の的（EM0165 Barrel Puncher）は訓練場のもので、モンスターではないので表から外した。
+- Object Explorer の `0xBE` などの番号は16進数。10進数の 190 と同じ。
+
+## 画面に日本語を出す方法
+
+- `draw.text` は、そのままだと日本語が四角になる。
+- `C:\Windows\Fonts` の meiryo.ttc を、ゲームフォルダの `reframework/fonts/` にコピーする。
+- `imgui.load_font("meiryo.ttc", 20, {0x20, 0xFF, 0x3000, 0x30FF, 0})` で読み込み（英数字とカタカナなどの範囲だけ）、表示の前後を `imgui.push_font(font)` と `imgui.pop_font()` ではさむ。
+- この範囲には漢字が入っていないので、漢字を出したいときは範囲を広げる必要がある。
