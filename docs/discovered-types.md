@@ -1,36 +1,25 @@
 # ゲーム内部の調査メモ
 
-REFramework の Object Explorer などで見つけたクラス・メソッドを記録します。
-**ゲームのアップデートで名前や構造が変わる**ことがあるので、必ずバージョンとセットで書きます。
+> ✅ **このMODの開発は 2026年12月に終了しました。** 以下は調査した時点の内容で、今後は更新しません。
+
+REFramework の Object Explorer などで見つけたクラス・メソッドを記録したものです。
+**ゲームのアップデートで名前や構造が変わる**ことがあります。
 
 ## 調査環境
 
 | 項目 | バージョン |
 | --- | --- |
-| Monster Hunter Wilds | |
-| REFramework | |
-| 調査日 | 2026-11-21 〜 2026-12-06 |
-
-## 記録テンプレート
-
-### （欲しい情報：例）モンスターの現在HP
-
-- 取得元オブジェクト / シングルトン：
-- クラス名：
-- フィールド / メソッド名：
-- 取得できた値の例：
-- 確認方法：（例）攻撃して値が減ることを確認
-- 備考：
-
----
+| Monster Hunter Wilds | 記録なし |
+| REFramework | 記録なし |
+| 調査日 | 2026-11-21 〜 2026-12-11 |
 
 ## 調査済み一覧
 
 | 欲しい情報 | クラス名 | フィールド / メソッド | 確認済み | 確認したバージョン |
 | --- | --- | --- | --- | --- |
 | 自分のプレイヤー | app.PlayerManager | getMasterPlayer() | OK | |
-| プレイヤー一覧 | app.PlayerManager | PlayerList（フィールド） | まだ（Object Explorer で見ただけ） | |
-| 1人分の入れ物 | app.cPlayerManageControl | PlayerInfo（フィールド） | まだ（Object Explorer で見ただけ） | |
+| プレイヤー一覧 | app.PlayerManager | PlayerList（フィールド） | Object Explorer で見ただけ（コードでは使っていない） | |
+| 1人分の入れ物 | app.cPlayerManageControl | PlayerInfo（フィールド） | Object Explorer で見ただけ（コードでは使っていない） | |
 | ハンターの体 | app.cPlayerManageInfo | `<Object>k__BackingField`（via.GameObject） | OK | |
 | 位置の部品 | via.GameObject | get_Transform() | OK | |
 | 座標 | via.Transform | get_Position() | OK | |

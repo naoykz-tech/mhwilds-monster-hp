@@ -1,3 +1,4 @@
+-- MH Wilds Monster HP（開発終了：2026年12月。今後の更新はありません）
 local font = imgui.load_font("meiryo.ttc", 20, {0x20, 0xFF, 0x3000, 0x30FF, 0})
 
 local monster_names = {
